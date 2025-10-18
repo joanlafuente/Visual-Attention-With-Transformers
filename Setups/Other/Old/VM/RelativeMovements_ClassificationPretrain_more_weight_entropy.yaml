@@ -1,0 +1,63 @@
+batch_size: 512
+discount_factor: 0.99
+continuous_actions: True
+visualize_accuracy_for_each_window: True
+
+dataset:
+  name: 'MNIST'
+  root: './data'
+  surface_v2: True
+  name_data: "MNIST_SimpleSurface"
+  resize_image_size: 50
+
+load_pretrained:
+  use: False
+  run_name: 'RelativeMovements_FixationOrder_Shifted_GPS_V2'
+
+overlap_penalty: 
+  use: True
+  threshold: 0.3
+
+training:
+  learning_rate: 0.001
+  step_size_lr: 25
+  gamma_lr: 0.4
+  patience: 30 # Number of epochs to wait before early stopping
+  scaling_factor_a2c: 1
+  num_epochs: 200
+  lambda_entropy: 0.25 # Weight of the entropy loss
+
+  mse: 
+    use: True # True when using mse to also predict the location after the predicted movement vector
+    weight: 0.25 # Weight of the mse loss
+
+  std:
+    predicting_std: True # When predicting STD, this parameters are used to set a minimum value for the std 
+    decay: 0.9995
+    init: 0.15
+    min: 0.01
+
+  PPO:
+    epsilon: 0.2
+    update_freq: 1 # Number of batches to wait before updating the old model for PPO
+  
+  # RL actor loss clipping [-value, value]
+  loss_clipping:
+    clipping: True
+    value: 0.1
+
+model:
+  model_arch: 'Transformer_A2C_RelativeMovements_with_fixation_order_and_GPS'
+  num_windows: 4
+  num_layers: 3
+  num_heads: 2
+  hidden_size: 128
+  freq_PosEnc: 50 # If not explicitly stated, the default value is 10000
+  freq_SeqEnc: 2
+  margin: 50 # In pixels
+  image_size: 50
+  shift_pos_enc_seq: True
+
+
+
+

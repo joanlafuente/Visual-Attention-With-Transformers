@@ -1,0 +1,87 @@
+seed: 42
+batch_size: 2048
+discount_factor: 0.99
+continuous_actions: True
+visualize_accuracy_for_each_window: True
+fixation_size: 10 # Used to compute the intermidiate reward
+log_interval: 5 # Number of batches to wait before logging during training epochs
+predict_stop: True # Must be set to True when using the stop action in the model
+
+overlap_penalty: 
+  use: False
+
+gaussian_reward: 
+  name: "only_cls"
+
+confidence_reward:
+  use: False
+
+step_penalty:
+  use: True
+  value: 0.1 # Value of the step penalty
+
+out_of_time_penalty_scale: 0.5
+
+
+load_pretrained:
+  use: False
+
+dataset:
+  name: 'MNIST'
+  root: '/data/users/jlafuente/data'
+  resize: True
+  name_data: "MNIST_resized"
+  resize_image_size: 50
+
+
+training:
+  learning_rate: 0.0001
+  step_size_lr: 200
+  gamma_lr: 0.5
+  patience: 100 # Number of epochs to wait before early stopping
+  scaling_factor_a2c: 1
+  num_epochs: 500
+
+
+  freeze_classifier: True # Freeze the classifier head weights
+  scaled_rewards: True
+  scaled_rewards_max_prob: True
+  normalize_advantages: True # Normalize the advantages before computing the loss
+
+  std:
+    predicting_std: False # When predicting STD, this parameters are used to set a minimum value for the std 
+    angle_and_distance_fixed: True
+    angle_decay: 0.99
+    distance_decay: 0.99
+    init_angle: 1.0
+    init_distance: 0.25
+    min_angle: 1.0
+    min_distance: 0.01
+
+  mse: 
+    use: True # True when using mse to alsdo predict the location after the predicted movement vector
+    weight: 0.0 # Weight of the mse loss
+
+  A2C_STOP: True
+  
+  # RL actor loss clipping [-value, value]
+  loss_clipping:
+    clipping: True
+    value: 0.1
+
+
+model:
+  model_arch: 'Transformer_A2C_RelativeMovements_SnapshotNotPrecomputedJoinedStopMovement'
+  num_windows: 4
+  num_layers: 3
+  num_heads: 2
+  hidden_size: 128
+  freq_PosEnc: 50 # If not explicitly stated, the default value is 10000
+  freq_SeqEnc: 2
+  margin: 50 # In pixels
+  image_size: 100
+  shift_pos_enc_seq: True
+  independent_cnn_snapshot: False
+
+fixation_curriculum:
+  use: False

@@ -1,0 +1,44 @@
+batch_size: 512
+discount_factor: 0.99
+continuous_actions: True
+visualize_accuracy_for_each_window: True
+seed: 100
+
+dataset:
+  name: 'MNIST'
+  root: './data'
+  surface_v2: True
+  name_data: "MNIST_SimpleSurface"
+  resize_image_size: 50
+
+overlap_penalty: 
+  use: True
+  threshold: 0.3
+
+training:
+  learning_rate: 0.0004
+  step_size_lr: 70
+  gamma_lr: 0.4
+  patience: 50 # Number of epochs to wait before early stopping
+  scaling_factor_a2c: 1
+  num_epochs: 200
+  lambda_entropy: 0.25 # Weight of the entropy loss
+
+
+model:
+  model_arch: 'Transformer_A2C_RelativeMovements_pos_enc_0_1'
+  num_windows: 4
+  num_layers: 3
+  num_heads: 2
+  hidden_size: 128
+  freq_PosEnc: 50 # If not explicitly stated, the default value is 10000
+  freq_SeqEnc: 2
+  margin: 50 # In pixels
+  image_size: 50
+  quantitzation_range: 40
+  shift_pos_enc_seq: True
+  finetune_cnn: True
+
+
+
+

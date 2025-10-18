@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README</title>
+<meta charset="UTF-8">
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+        line-height: 1.6;
+        color: #24292e;
+        background-color: #fff;
+        padding: 45px;
+        max-width: 890px;
+        margin: 0 auto;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        margin-top: 24px;
+        margin-bottom: 16px;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    h1 {
+        font-size: 2em;
+        border-bottom: 1px solid #eaecef;
+        padding-bottom: .3em;
+    }
+
+    h2 {
+        font-size: 1.5em;
+        border-bottom: 1px solid #eaecef;
+        padding-bottom: .3em;
+    }
+
+    h3 {
+        font-size: 1.25em;
+    }
+
+    p {
+        margin-top: 0;
+        margin-bottom: 16px;
+    }
+
+    a {
+        color: #0366d6;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    pre {
+        background-color: #f6f8fa;
+        border-radius: 3px;
+        font-size: 85%;
+        line-height: 1.45;
+        overflow: auto;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 85%;
+      padding: .2em .4em;
+      margin: 0;
+      background-color: rgba(27,31,35,.05);
+      border-radius: 3px;
+    }
+
+    pre > code {
+        padding: 0;
+        margin: 0;
+        font-size: 100%;
+        word-break: normal;
+        white-space: pre;
+        background: transparent;
+        border: 0;
+    }
+
+    blockquote {
+        margin: 0 0 16px 0;
+        padding: 0 1em;
+        color: #6a737d;
+        border-left: .25em solid #dfe2e5;
+    }
+
+    ul, ol {
+        padding-left: 2em;
+        margin-top: 0;
+        margin-bottom: 16px;
+    }
+
+    img {
+        max-width: 100%;
+        box-sizing: content-box;
+        background-color: #fff;
+    }
+</style>
+</head>
+<body>
+    <h1 id="fixation-guided-visual-attention-models-with-transformers">Fixation-Guided Visual Attention Models with Transformers</h1>
+    <p>Transformer-based models have achieved remarkable success in fields such as Natural Language Processing and Computer Vision, largely because of their self-attention mechanism. However, they also come with significant drawbacks, including substantial data requirements and high computational costs. This work aims to reduce their computational cost in the Computer Vision domain by introducing a visual attention model inspired by the human visual system. The proposed end-to-end architecture processes images sequentially, focusing on small, model-predicted regions (fixations). In contrast to previous approaches, we introduce a new fixation-generation action based on relative movements. We show that this method enables the model to selectively attend to relevant regions of the image, reducing the computational resources spent in the non-informative areas.</p>
+ <h2 id="table-of-contents">Table of Contents</h2>
+     <ul>
+   <li><a href="#model-architecture">Model Architecture</a>
+   <ul>
+   <li><a href="#example-inference">Example Inference</a></li>
+   </ul>
+   </li>
+   <li><a href="#getting-started">Getting Started</a></li>
+   <li><a href="#directory-structure">Directory Structure</a></li>
+   <li><a href="#how-to-prepare-datasets">How To Prepare Datasets</a></li>
+   <li><a href="#usage">Usage</a>
+   <ul>
+   <li><a href="#how-to-add-new-models">How To Add New Models</a></li>
+   <li><a href="#pre-training-procedure">Pre-training Procedure</a></li>
+   <li><a href="#how-to-train-with-reinforcement-learning-rl">How to Train with Reinforcement Learning (RL)</a></li>
+   <li><a href="#how-to-evaluate-models">How to Evaluate Models</a></li>
+   </ul>
+   </li>
+   <li><a href="#visualizing-model-behavior">Visualizing Model Behavior</a>
+   <ul>
+   <li><a href="#image-generation">Image Generation</a></li>
+   <li><a href="#video-generation">Video Generation</a></li>
+   </ul>
+   </li>
+     </ul>
+    <h2 id="model-architecture">Model Architecture</h2>
+    <p>Our model is a transformer decoder designed for classification, which receives a sequence of fixations as input. These fixations are processed sequentially, and at each step, the model predicts the location of the next fixation it will attend to.</p>
+    <p>In the figure below there is an overview of the model architecture. The CNN encodes each fixation, which is combined with a positional encoding and processed by a transformer decoder. Using the hidden state from the transformer, the action module predicts the next fixation location, the value head estimates the state value, and the classification head produces the final prediction, either after a fixed number of fixations or, when applicable, when the model decides to stop generating fixations. More details are available in the report.</p>
+    <img alt="Model Architecture" src="Attachments/Architecture.png" />
+    <h3 id="example-inference">Example Inference</h3>
+    <p>The following animation is an example of the agent generating a fixation based visual search to identify a digit in the Resized MNIST with Surfaces dataset. In this case the model has the capability of predicting at each step whether to continue or stop generating fixations.</p>
+    <div style="text-align: center;">
+        <img src="Attachments/ExampleStop.gif" />
+    </div>
+    <h2 id="getting-started">Getting Started</h2>
+    <h3 id="2-set-up-the-environment">1. Set up the environment:</h3>
+    <p>The project uses <strong>Conda</strong> for environment management, with support for a <strong>pip-based setup</strong> as well. Environment files for both <strong>CUDA 11</strong> and <strong>CUDA 12</strong> are available in the <code>./Environment</code> folder. Choose either a Conda environment or a Python virtual environment using pip.</p>
+    <h4 id="using-conda">Using Conda:</h4>
+    <pre><code>conda env create -f Environment/Attention_cuda12.yml
+</code></pre>
+    <h4 id="using-pip-and-venv">Using pip and venv:</h4>
+    <pre><code>python -m venv Attention
+source Attention/bin/activate   # On Windows: Attention\Scripts\activate
+
+# Install dependencies (example for CUDA 12; CUDA 11 also available)
+pip install -r Environment/requirements_server_cuda12.txt
+</code></pre>
+    <h3 id="4-activate-the-environment">2. Activate the environment:</h3>
+    <h4 id="using-conda">Using Conda:</h4>
+    <pre><code>conda activate Attention
+</code></pre>
+    <h4 id="python-virtual-environment">Python virtual environment:</h4>
+    <pre><code>source Attention/bin/activate   # On Windows: Attention\Scripts\activate
+</code></pre>
+    <h2 id="directory-structure">Directory Structure</h2>
+    <pre><code>└── ScanPath-Attention/
+    ├── main_pretrain.py            # Script for pre-training models on a classification task.
+    ├── main_relative_movements.py  # Main script for training with reinfocement learning (RL) and supervised learning.
+    ├── evalAccuracyCls.py          # Evaluation of pretrained models.
+    ├── evalAccuracy.py             # Evaluates models that generate its fixations without stop capability.
+    ├── evalAccuracyStopPred.py     # Evaluates models that generate its fixations with stop capability.
+    ├── VisualizePositions.py       # Visualizes positions of fixations used for models without RL.
+    ├── VisualizePositionsRelativeMovements.py # Visualizes the trajectories made by the model with relative movements.
+    ├── VisualizePositionsRelativeMovementsGIF.py # Creates videos of the trajectories made by the models with relative movements.
+    │
+    ├── Environment/                # Environment and dependency files.
+    │   ├── Attention_cuda12.yml    # Conda environment for cuda 12
+    │   ├── requirements_server_cuda11.txt # pip requirements for cuda 11
+    │   └── requirements_server_cuda12.txt # pip requirements for cuda 12
+    │
+    ├── Models/                     # Model architecture definitions.
+    │   ├── __init__.py             # Handles dynamic model loading.
+    │   ├── CNN_MNIST.py            # Core CNN of the model.
+    │   ├── Modules.py              # Core components like PositionalEncoding and patch extraction.
+    │   ├── Transformer_RelativeMovements_FixedFixations_arch.py # Model with a fixed amount of fixations
+    │   ├── Transformer_A2C_RelativeMovements_PretrainedModelForStop_arch.py # Model to add stop capability to a model with fixed fixations
+    │   ├── Transformer_A2C_RelativeMovements_Stop_arch.py # Model with stop capability
+    │   └── OldArch/                # (Contains older, archived model architectures)
+    │
+    ├── Old Experiments/            # (Contains older scripts from early experiments, not used anymore)
+    │
+    ├── Setups/                     # YAML configuration files for experiments.
+    │   ├── AblationStudies_Report/ # Configurations for experiments shown in the report.
+    │   │   ├── AblationStudy_FindTheNumber/ # Setups of the comparisons shown in the report of Find The Number task
+    │   │   │   ├── A2C_NoSurface/
+    │   │   │   │   └── ...
+    │   │   │   ├── A2C_Surface/
+    │   │   │   │   └── ...
+    │   │   │   └── PPO_Surface/
+    │   │   │       └── ...
+    │   │   ├── AblationStudy_LearningToStop/ # Setups of the comparisons shown in the report of Learning To stop task
+    │   │   │   ├── NotPretrained/
+    │   │   │   │   └── ...
+    │   │   │   └── Pretrained_OnlyLearningStop/
+    │   │   │       └── ...
+    │   │   └── Pretraining/ # Setups for pretraining
+    │   │       └── ...
+    │   └── Other/                  # Contains previous setups of experiments
+    │
+    └── Utils/                      # Utility scripts and helper functions.
+        ├── __init__.py             # Handles config checking and dataset loading utilities.
+        ├── Dataloders.py           # Custom PyTorch Dataset and DataLoader classes.
+        ├── LossFunctions.py        # RL loss functions (PPO, A2C).
+        ├── RewardFunctions.py      # Functions for calculating rewards.
+        ├── GenVisualitzationRandomVsRL.py # Comparison of performance for each fixation betwen two models.
+        ├── generate_NoiseTestDataset.py # Code to generate a validation and test set for MNIST with noise
+        ├── generate_ResizedDataset.py # Code to Generate Resized MNIST dataset
+        └── generateRandomSurfaceDataset.py # Code to Generate Resized MNIST with spatial information dataset
+</code></pre>
+    <h2 id="how-to-prepare-datasets">How To Prepare Datasets</h2>
+    <p>During the project several datasets have been. While standard MNIST is downloaded automatically, the custom datasets need to be generated first.</p>
+    <div align="center">
+      <img src="Attachments/ExampleImagesDataset.png" width="400"/>
+    </div>
+    <h3 id="resized-mnist">Resized MNIST:</h3>
+    <p>MNIST digits are placed randomly on a larger black image.</p>
+    <pre><code># Adjust `NEW_SIZE` and `HOME_PATH` in the script as needed.
+python Utils/generate_ResizedDataset.py
+</code></pre>
+    <h3 id="resized-mnist-with-spatial-information">Resized MNIST With Spatial Information:</h3>
+    <p>Resized MNIST dataset variation which incorporates global spatial information about the digit location at each fixation. This is achieved by overlaying a random surface based on a Gaussian distribution centered on the digit position.</p>
+    <pre><code># adjust `RESOLUTION` and `PATH` in the script as needed.
+python Utils/generateRandomSurfaceDataset.py`
+</code></pre>
+    <h2 id="usage">Usage</h2>
+    <p>All training, evaluation, and visualization scripts are executed from the command line, requiring a relative path to a YAML configuration file as an argument. If your YAML configuration file is located at <code>./Setups/Experiment.yaml</code>, you can simply use <code>Experiment</code> as the argument, instead of the full relative path.</p>
+    <p>The configuration files used for the ablation studies in the report are located in <code>./Setups/AblationStudies_Report/</code>. These files can serve as a starting point for new experiments.</p>
+    <h3 id="how-to-add-new-models">How To Add New Models</h3>
+    <p>The project uses a dynamic instantiation system. To add a new model:</p>
+    <ol>
+    <li>Create a new Python file in <code>Models/</code> ending with <code>_arch.py</code> (e.g., <code>MyNewModel_arch.py</code>).</li>
+    <li>Define your model class inside this file (e.g., <code>class MyNewModel(nn.Module): ...</code>).</li>
+    <li>In your YAML configuration file, set <code>model: model_arch: 'MyNewModel'</code>.<br>
+    The <code>Models/__init__.py</code> script will automatically instantiate your model class when you use the provided training, evaluation, or visualization scripts. This allows for easy integration of new models.</li>
+    </ol>
+    <h3 id="pre-training-procedure">Pre-training Procedure</h3>
+    <p>Pre-training is crucial for initializing the model's CNN feature extractor, transformer decoder, and classifier, providing a solid foundation for subsequent reinforcement learning (RL).</p>
+    <p>The <code>main_pretrain.py</code> script trains the model on a classification task using a sequence of pre-defined fixations. These fixations can be configured to be either &quot;correct&quot; (focused on the object of interest) or &quot;incorrect&quot; (deliberately placed away from the object). This process helps the model learn to classify digits given a reasonable set of fixations and to predict low confidence scores when presented with irrelevant information.</p>
+    <p>To initiate pre-training, execute the script with the relative path to the desired configuration file:</p>
+    <pre><code># Example command for pre-training as described in the report
+python main_pretrain.py Setups/AblationStudies_Report/Pretraining/RelativeMovements_ClassificationPretrain_EntropyWeight_1_0.yaml
+</code></pre>
+    <h4 id="model-implementation-requirements">Model Implementation Requirements</h4>
+    <p>For pre-training to function correctly, the model architecture must implement a function named <code>forward_classifier_pretrain</code> that generates the fixations and afterwards performs the forward pass. It is expect to have the following signature:</p>
+    <pre><code>forward_classifier_pretrain(image: torch.Tensor, coordinates: torch.Tensor, correct_fixations: bool = True, classificationEachStep: bool = False) -&gt; torch.Tensor
+</code></pre>
+    <p><strong>Function Signature:</strong></p>
+    <ul>
+    <li><strong><code>image</code></strong> (<code>torch.Tensor</code>): Input image tensor of shape <code>(batch_size, channels, height, width)</code>.</li>
+    <li><strong><code>coordinates</code></strong> (<code>torch.Tensor</code>): Tensor of shape <code>(batch_size, 2)</code> indicating the location of the object of interest.</li>
+    <li><strong><code>correct_fixations</code></strong> (<code>bool</code>, <em>optional</em>):
+    <ul>
+    <li>If <code>True</code>, the generated fixations should be positioned on the object of interest to enable correct classification.</li>
+    <li>If <code>False</code>, fixations should be generated away from the object to prevent classification.</li>
+    <li>Defaults to <code>True</code>.</li>
+    </ul>
+    </li>
+    <li><strong><code>classificationEachStep</code></strong> (<code>bool</code>, <em>optional</em>):
+    <ul>
+    <li>If <code>True</code>, the classification head is applied at each step of the fixation sequence.</li>
+    <li>Defaults to <code>False</code>.</li>
+    </ul>
+    </li>
+    </ul>
+    <p>The function must generate fixation sequences that allow classification when <code>correct_fixations=True</code>, and sequences that prevent classification when <code>correct_fixations=False</code>.</p>
+    <p>The implementation explained in the report is found in <code>./Models/Transformer_RelativeMovements_FixedFixations_arch.py</code>.</p>
+    <h3 id="how-to-train-with-reinforcement-learning-rl">How to Train with Reinforcement Learning (RL)</h3>
+    <p>To train a model using reinforcement learning, execute the <code>main_relative_movements.py</code> script, providing the relative path to the experiment's configuration file as an argument. These configuration files, located in the <code>./Setups/</code> directory, define all hyperparameters, including the RL algorithm (A2C/PPO), reward functions, and model architecture.</p>
+    <pre><code># Example command for training the best performing model described in the report
+python main_relative_movements.py Setups/AblationStudies_Report/AblationStudy_FindTheNumber/A2C_Surface/A2C_NoStop_SurfaceReward.yaml
+</code></pre>
+    <h3 id="how-to-evaluate-models">How to Evaluate Models</h3>
+    <p>After training, you can evaluate the model's performance using the following scripts:</p>
+    <ul>
+    <li><code>evalAccuracyCls.py</code>: Evaluates pre-trained models on classification accuracy.</li>
+    <li><code>evalAccuracy.py</code>: Evaluates models without a learned stop mechanism, measuring classification accuracy at each fixation step and plotting the results. Moreover, it computes the accumulated rewards across the test set.</li>
+    <li><code>evalAccuracyStopPred.py</code>: Evaluates models with a learned stop mechanism, measuring accuracy at the point where the agent decides to stop. It also computes the same metrics as <code>evalAccuracy.py</code>.</li>
+    </ul>
+    <p>Before running the evaluation scripts, ensure that the <code>MODEL_WEIGHTS_PATH</code> variable in the script is updated to match the path used during training.</p>
+    <p><strong>Usage:</strong></p>
+    <p>All evaluation scripts are executed in the same way, providing the path to the experiment's configuration file as an argument.</p>
+    <pre><code># Example command
+python evalAccuracy.py Setups/AblationStudies_Report/AblationStudy_FindTheNumber/A2C_Surface/A2C_NoStop_SurfaceReward.yaml
+</code></pre>
+    <p>The script will use the model name from the configuration file to locate the corresponding trained weights in the specified directory.</p>
+    <h2 id="visualizing-model-behavior">Visualizing Model Behavior</h2>
+    <p>Several scripts are provided to visualize the behavior of trained models. These are useful for qualitative analysis. Before using these scripts, ensure that the <code>MODEL_WEIGHTS_PATH</code> variable within each script is updated to match the path used during training.</p>
+    <h3 id="image-generation">Image Generation</h3>
+    <p>These scripts generate static images showing the generated fixations and actions done for a given input. They output a multi-panel figure including the original image, the sequence of fixations with bounding boxes, and the incrementally seen portions of the image.</p>
+    <ul>
+    <li><strong><code>VisualizePositions.py</code></strong>: For general models without RL, this script uses fixation location information to visualize the used fixations. Primarily intended for pre-trained models.</li>
+    <li><strong><code>VisualizePositionsRelativeMovements.py</code></strong>: Specifically designed for models trained with a relative movement policy. This visualization includes arrows indicating the predicted angle and distance for each step. If the model has the stop capability, it also shows the confidence to continue/stop at each step.</li>
+    </ul>
+    <p><strong>Usage:</strong></p>
+    <p>To generate visualizations, run one of the scripts with the path to the configuration file of the model you want to inspect.</p>
+    <pre><code># Example for a model trained with relative movements on the surface task
+python VisualizePositionsRelativeMovements.py Setups/AblationStudies_Report/AblationStudy_FindTheNumber/A2C_Surface/A2C_NoStop_SurfaceReward.yaml
+</code></pre>
+    <p>The script will use the model name from the configuration file to locate the corresponding trained weights in the specified directory and save a number of example images to the <code>Results/PATH2SETUP/SetupName/</code> directory, where <code>PATH2SETUP</code> is the relative path to the YAML configuration file inside <code>./Setups</code>.</p>
+    <p><img src="Attachments/ExampleSurfaceImage.png" alt="Example of classification and fixation predictions generated with  script. In the upper row, the fixation locations and predicted movement vectors at each step can be seen. In the second row, the final prediction is shown, along with the accumulated parts of the image observed and the intermediate predictions. Uses Resized MNIST with Surfaces dataset."></p>
+    <h3 id="video-generation">Video Generation</h3>
+    <p>To better visualize the model behavior, you can generate a short video of the process.</p>
+    <ul>
+    <li><strong><code>VisualizePositionsRelativeMovementsGIF.py</code></strong>: Creates an animation of the trajectory generated by the model, showing the fixation sequence step-by-step.</li>
+    </ul>
+    <p><strong>Usage:</strong></p>
+    <p>As in the image generation scripts, provide the path to the model's configuration file.</p>
+    <pre><code># Example command
+python VisualizePositionsRelativeMovementsGIF.py Setups/AblationStudies_Report/AblationStudy_FindTheNumber/A2C_Surface/A2C_NoStop_SurfaceReward.yaml
+</code></pre>
+    <p>This script saves animated <code>.mp4</code> files for several random test examples to the <code>Results/PATH2SETUP/SetupName/GIF/</code> directory. <code>PATH2SETUP</code> is the relative path to the YAML configuration file within the <code>./Setups</code> directory.</p>
+    <p>The following video demonstrates a generated <code>.mp4</code> file for the Resized MNIST dataset. Each frame displays the input image, the final prediction, the prediction at the current step, the current fixation (and the corresponding action), and the accumulated view of the image.</p>
+    <div style="text-align: center;">
+        <img src="Attachments/ExampleNoSurfaces.gif" />
+    </div>
+</body>
+</html>
