@@ -14,13 +14,13 @@ import copy
 
 
 from Models import define_network
-from Utils.Dataloders import SurfaceMNIST_V2
+from Utils.Dataloaders import SurfaceMNIST_V2
 from Utils import check_config, load_config
 
 GET_USEFUL_INSTANCES = False
 NUM_SAMPLES = 30
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MODEL_WEIGHTS_PATH = "/OLD/data3fast/users/jlafuente"
+MODEL_WEIGHTS_PATH = os.environ.get("MODEL_WEIGHTS_PATH", ".")  # root dir containing ModelsWeights/
 
 if len(sys.argv) < 2:
     print("Usage: python main_PPO_MNIST.py <config_file_name>")

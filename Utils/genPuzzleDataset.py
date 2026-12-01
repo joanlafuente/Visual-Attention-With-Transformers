@@ -26,7 +26,7 @@ RANGE_PIECE_SIZE = (0.10, 0.15)
 RATIO_PUZZLE_WITHOUT_ANSWER = 0.15  # Ratio of puzzles without the correct piece
 LOW_RESOLUTION_SIZE = 10  
 
-ROOT = "/data/users/jlafuente/data"
+ROOT = "./data"
 DATASET_NAME = "10_Possible_Colors_Puzzle_50x50"
 
 

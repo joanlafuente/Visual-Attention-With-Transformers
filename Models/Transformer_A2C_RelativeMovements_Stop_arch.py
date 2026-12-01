@@ -4,7 +4,7 @@ import math
 import random
 
 from Models.CNN_MNIST import CNN_MNIST  
-from Models.Modules import PositionalEncoding3d, extract_patches
+from Models.Modules import PositionalEncoding3d, extract_patches, resolve_weights_path
 
 # from CNN_MNIST import CNN_MNIST  
 # from Modules import PositionalEncoding3d
@@ -81,7 +81,7 @@ class Transformer_A2C_RelativeMovements_Stop(nn.Module):
             image_size (int): Size of the input image (assumed to be square).
             freq_PosEnc (int): Frequency for positional encoding in the spatial domain (x, y).
             freq_SeqEnc (int): Frequency for positional encoding in the sequential domain (Seq lenght).
-            cnn_path (str): Path to the pretrained CNN weights.
+            cnn_path (str): Path to the pretrained CNN weights (relative paths are resolved under MODEL_WEIGHTS_PATH).
             margin (int): Margin for padding around the image.
             shift_pos_enc_seq (bool): Whether to shift positional encoding one position.
             rot_seq_enc (bool): Whether to apply rotation to sequential positional encoding.
@@ -117,7 +117,7 @@ class Transformer_A2C_RelativeMovements_Stop(nn.Module):
         assert self.glimpse_size % 2 == 0, "Glimpse size must be even"
 
         self.context = CNN_MNIST()
-        self.context.load_state_dict(torch.load(cnn_path, map_location=device))
+        self.context.load_state_dict(torch.load(resolve_weights_path(cnn_path), map_location=device))
         self.context.eval()
         self.context = self.context.FeatureExtractor10
 

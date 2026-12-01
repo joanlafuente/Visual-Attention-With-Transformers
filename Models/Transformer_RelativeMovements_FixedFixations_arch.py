@@ -4,7 +4,7 @@ import math
 import random
 
 from Models.CNN_MNIST import CNN_MNIST  
-from Models.Modules import PositionalEncoding3d, extract_patches
+from Models.Modules import PositionalEncoding3d, extract_patches, resolve_weights_path
 
 # from CNN_MNIST import CNN_MNIST  
 # from Modules import PositionalEncoding3d
@@ -91,7 +91,7 @@ class Transformer_RelativeMovements_FixedFixations(nn.Module):
 
         self.context = CNN_MNIST()
         if cnn_path.lower() != "none":
-            self.context.load_state_dict(torch.load(cnn_path, map_location=device))
+            self.context.load_state_dict(torch.load(resolve_weights_path(cnn_path), map_location=device))
         self.context.eval()
         self.context = self.context.FeatureExtractor10
 

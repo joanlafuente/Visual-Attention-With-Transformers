@@ -31,7 +31,7 @@ fixed_penalty_classification_mistakes: 4.5 # Fixed penalty for classification mi
 
 dataset:
   name: 'MNIST'
-  root: '/data/users/jlafuente/data'
+  root: './data'
   surface_v2: true
   name_data: "MNIST_SimpleSurface"
   resize_image_size: 50
@@ -84,7 +84,7 @@ model:
   image_size: 50
   shift_pos_enc_seq: True
   finetune_cnn: True
-  cnn_path: '/data/users/jlafuente/ModelsWeights/Pretraining/CNN_MNIST.pth'
+  cnn_path: 'ModelsWeights/Pretraining/CNN_MNIST.pth'
 
 
 fixation_curriculum:

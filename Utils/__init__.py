@@ -10,7 +10,7 @@ import torch
 from torchvision import datasets, transforms
 from torchvision.transforms import v2
 
-from Dataloders import NoiseMNIST, ResizedMNIST, SurfaceMNIST_V2, Puzzle
+from Dataloaders import NoiseMNIST, ResizedMNIST, SurfaceMNIST_V2, Puzzle
 
 def check_config(config):
     if "negative_distance_stop" not in config:

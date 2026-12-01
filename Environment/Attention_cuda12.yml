@@ -181,4 +181,3 @@ dependencies:
       - yapf==0.29.0
       - yarl==1.18.3
       - yattag==1.16.1
-prefix: /home/jlafuente/miniconda3/envs/Attention

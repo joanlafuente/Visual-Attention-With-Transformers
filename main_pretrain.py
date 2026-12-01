@@ -10,9 +10,9 @@ import yaml
 
 from Models import define_network
 from Utils import check_config
-from Utils.Dataloders import SurfaceMNIST_V2, ResizedMNIST
+from Utils.Dataloaders import SurfaceMNIST_V2, ResizedMNIST
 
-MODEL_WEIGHTS_PATH = "/data/users/jlafuente"
+MODEL_WEIGHTS_PATH = os.environ.get("MODEL_WEIGHTS_PATH", ".")  # root dir containing ModelsWeights/
 ROOT = os.path.dirname(os.path.abspath(__file__))
 print("Root path: ", ROOT)
 

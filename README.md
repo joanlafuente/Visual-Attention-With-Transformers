@@ -2,6 +2,8 @@
 
 Transformer-based models have achieved remarkable success in fields such as Natural Language Processing and Computer Vision, largely because of their self-attention mechanism. However, they also come with significant drawbacks, including substantial data requirements and high computational costs. This work aims to reduce their computational cost in the Computer Vision domain by introducing a visual attention model inspired by the human visual system. The proposed end-to-end architecture processes images sequentially, focusing on small, model-predicted regions (fixations). In contrast to previous approaches, we introduce a new fixation-generation action based on relative movements. We show that this method enables the model to selectively attend to relevant regions of the image, reducing the computational resources spent in the non-informative areas.
 
+**Full report (Bachelor's thesis, UAB Digital Repository):** [ddd.uab.cat/record/317802](https://ddd.uab.cat/record/317802)
+
 ## Table of Contents
 * [Model Architecture](#model-architecture)
     *  [Example Inference](#example-inference)
@@ -62,13 +64,21 @@ The project uses **Conda** for environment management, with support for a **pip-
 
     source Attention/bin/activate   # On Windows: Attention\Scripts\activate
 
+### 3. Set where model weights are stored (optional):
+
+Training scripts save weights to `$MODEL_WEIGHTS_PATH/ModelsWeights/<model_name>/`, and the evaluation and visualization scripts load them from the same place. If the variable is not set, it defaults to the current working directory. All scripts should therefore be run from the repository root, or the variable should be set explicitly before training:
+
+    export MODEL_WEIGHTS_PATH=/path/to/weights
+
+The Learning-to-Stop configurations (`Setups/AblationStudies_Report/AblationStudy_LearningToStop/`) also load a pretrained CNN from `cnn_path`. Relative `cnn_path` values are resolved under `MODEL_WEIGHTS_PATH` as well, so these weights are expected at `$MODEL_WEIGHTS_PATH/ModelsWeights/Pretraining/CNN_MNIST.pth`.
+
 
 ## Directory Structure
 
 ```bash
-└── ScanPath-Attention/
+└── Visual-Attention-With-Transformers/
     ├── main_pretrain.py            # Script for pre-training models on a classification task.
-    ├── main_relative_movements.py  # Main script for training with reinfocement learning (RL) and supervised learning.
+    ├── main_relative_movements.py  # Main script for training with reinforcement learning (RL) and supervised learning.
     ├── evalAccuracyCls.py          # Evaluation of pretrained models.
     ├── evalAccuracy.py             # Evaluates models that generate its fixations without stop capability.
     ├── evalAccuracyStopPred.py     # Evaluates models that generate its fixations with stop capability.
@@ -91,29 +101,28 @@ The project uses **Conda** for environment management, with support for a **pip-
     │
     │
     ├── Setups/                     # YAML configuration files for experiments.
-    │   ├── AblationStudies_Report/ # Configurations for experiments shown in the report.
-    │   │   ├── AblationStudy_FindTheNumber/ # Setups of the comparisons shown in the report of Find The Number task
-    │   │   │   ├── A2C_NoSurface/
-    │   │   │   │   └── ...
-    │   │   │   ├── A2C_Surface/
-    │   │   │   │   └── ...
-    │   │   │   └── PPO_Surface/
-    │   │   │       └── ...
-    │   │   ├── AblationStudy_LearningToStop/ # Setups of the comparisons shown in the report of Learning To stop task
-    │   │   │   ├── NotPretrained/
-    │   │   │   │   └── ...
-    │   │   │   └── Pretrained_OnlyLearningStop/
-    │   │   │       └── ...
-    │   │   └── Pretraining/ # Setups for pretraining
-    │   │       └── ...
-    │   └── Other/                  # Contains previous setups of experiments
+    │   └── AblationStudies_Report/ # Configurations for experiments shown in the report.
+    │       ├── AblationStudy_FindTheNumber/ # Setups of the comparisons shown in the report of Find The Number task
+    │       │   ├── A2C_NoSurface/
+    │       │   │   └── ...
+    │       │   ├── A2C_Surface/
+    │       │   │   └── ...
+    │       │   └── PPO_Surface/
+    │       │       └── ...
+    │       ├── AblationStudy_LearningToStop/ # Setups of the comparisons shown in the report of Learning To stop task
+    │       │   ├── NotPretrained/
+    │       │   │   └── ...
+    │       │   └── Pretrained_OnlyLearningStop/
+    │       │       └── ...
+    │       └── Pretraining/ # Setups for pretraining
+    │           └── ...
     │
     └── Utils/                      # Utility scripts and helper functions.
         ├── __init__.py             # Handles config checking and dataset loading utilities.
-        ├── Dataloders.py           # Custom PyTorch Dataset and DataLoader classes.
+        ├── Dataloaders.py           # Custom PyTorch Dataset and DataLoader classes.
         ├── LossFunctions.py        # RL loss functions (PPO, A2C).
         ├── RewardFunctions.py      # Functions for calculating rewards.
-        ├── GenVisualitzationRandomVsRL.py # Comparison of performance for each fixation betwen two models. 
+        ├── GenVisualizationRandomVsRL.py # Comparison of performance for each fixation between two models. 
         ├── generate_NoiseTestDataset.py # Code to generate a validation and test set for MNIST with noise
         ├── generate_ResizedDataset.py # Code to Generate Resized MNIST dataset
         └── generateRandomSurfaceDataset.py # Code to Generate Resized MNIST with spatial information dataset
@@ -121,7 +130,7 @@ The project uses **Conda** for environment management, with support for a **pip-
 
 ## How To Prepare Datasets
 
-During the project several datasets have been. While standard MNIST is downloaded automatically, the custom datasets need to be generated first.
+During the project several datasets have been used. All datasets are stored in `./data` by default (the `root` used in the configs). While standard MNIST is downloaded automatically, the custom datasets need to be generated first.
 
 
 <div align="center">
@@ -132,14 +141,14 @@ During the project several datasets have been. While standard MNIST is downloade
 
 MNIST digits are placed randomly on a larger black image.
 
-    # Adjust `NEW_SIZE` and `HOME_PATH` in the script as needed.
+    # `NEW_SIZE` defaults to 50, as used by the configs in `Setups/`. Adjust it in the script if needed.
     python Utils/generate_ResizedDataset.py
 
 ### Resized MNIST With Spatial Information:
 Resized MNIST dataset variation which incorporates global spatial information about the digit location at each fixation. This is achieved by overlaying a random surface based on a Gaussian distribution centered on the digit position.
 
     # adjust `RESOLUTION` and `PATH` in the script as needed.
-    python Utils/generateRandomSurfaceDataset.py`
+    python Utils/generateRandomSurfaceDataset.py
 
 
 
@@ -212,7 +221,7 @@ After training, you can evaluate the model's performance using the following scr
 *   `evalAccuracy.py`: Evaluates models without a learned stop mechanism, measuring classification accuracy at each fixation step and plotting the results. Moreover, it computes the accumulated rewards across the test set.
 *   `evalAccuracyStopPred.py`: Evaluates models with a learned stop mechanism, measuring accuracy at the point where the agent decides to stop. It also computes the same metrics as `evalAccuracy.py`.
 
-Before running the evaluation scripts, ensure that the `MODEL_WEIGHTS_PATH` variable in the script is updated to match the path used during training.
+Evaluation scripts load weights from `MODEL_WEIGHTS_PATH`, so make sure it has the same value used during training (see [Getting Started](#getting-started)).
 
 **Usage:**
 
@@ -227,7 +236,7 @@ The script will use the model name from the configuration file to locate the cor
 
 ## Visualizing Model Behavior
 
-Several scripts are provided to visualize the behavior of trained models. These are useful for qualitative analysis. Before using these scripts, ensure that the `MODEL_WEIGHTS_PATH` variable within each script is updated to match the path used during training.
+Several scripts are provided to visualize the behavior of trained models. These are useful for qualitative analysis. As with evaluation, `MODEL_WEIGHTS_PATH` must match the value used during training.
 
 ### Image Generation
 

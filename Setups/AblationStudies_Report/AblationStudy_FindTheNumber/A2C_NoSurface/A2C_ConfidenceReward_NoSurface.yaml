@@ -21,7 +21,7 @@ confidence_reward:
 
 dataset:
   name: 'MNIST'
-  root: '/data/users/jlafuente/data'
+  root: './data'
   resize: True
   name_data: "MNIST_resized"
   resize_image_size: 50

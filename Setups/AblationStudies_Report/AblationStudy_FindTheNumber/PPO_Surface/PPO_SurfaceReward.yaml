@@ -23,7 +23,7 @@ overlap_penalty:
 
 dataset:
   name: 'MNIST'
-  root: '/data/users/jlafuente/data'
+  root: './data'
   surface_v2: true
   name_data: "MNIST_SimpleSurface"
   resize_image_size: 50

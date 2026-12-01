@@ -15,7 +15,7 @@ from Utils import check_config, load_dataset
 from Utils.RewardFunctions import compute_rewards_gaussian_v2, compute_rewards_images
 
 GET_USEFUL_INSTANCES = True
-MODEL_WEIGHTS_PATH = "/data/users/jlafuente"
+MODEL_WEIGHTS_PATH = os.environ.get("MODEL_WEIGHTS_PATH", ".")  # root dir containing ModelsWeights/
 
 if len(sys.argv) < 2:
     print("Usage: python main_PPO_MNIST.py <config_file_name>")

@@ -5,9 +5,10 @@ import numpy as np
 from tqdm import tqdm
 import os
 
-NEW_SIZE = 100 # Size of the generated images
-HOME_PATH =  "/data3fast/users/jlafuente" # Path where the dataset will be created
+NEW_SIZE = 50 # Size of the generated images (the A2C_NoSurface configs use 50)
+HOME_PATH = "." # The dataset will be created in HOME_PATH/data
 PATH = os.path.join(HOME_PATH, "data")
+os.makedirs(PATH, exist_ok=True)
 CENTERED_NUMBERS = False
 
 if not os.path.exists(f'{PATH}/MNIST_resized_{NEW_SIZE}'):

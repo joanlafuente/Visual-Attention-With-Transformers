@@ -8,7 +8,8 @@ import copy
 import os
 
 RESOLUTION = 50 # Resolution of the generated images
-PATH = '/data/users/jlafuente' # Path where the dataset will be stored
+PATH = './data' # Path where the dataset will be stored (matches the default `root` in the configs)
+os.makedirs(PATH, exist_ok=True)
 
 if not os.path.exists(f'{PATH}/MNIST_SimpleSurface_{RESOLUTION}_V2'):
     os.mkdir(f'{PATH}/MNIST_SimpleSurface_{RESOLUTION}_V2')

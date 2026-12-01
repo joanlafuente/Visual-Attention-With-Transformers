@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn as nn
 import matplotlib.pyplot as plt
@@ -188,3 +189,14 @@ def extract_patches(img, all_locations, glimpse_size):
 
 
 
+
+
+def resolve_weights_path(path):
+    """
+    Resolves a relative weights path against the MODEL_WEIGHTS_PATH environment variable
+    (defaults to the current working directory), so that pretrained weights referenced in the
+    configs live next to the weights saved during training. Absolute paths are returned unchanged.
+    """
+    if os.path.isabs(path):
+        return path
+    return os.path.join(os.environ.get("MODEL_WEIGHTS_PATH", "."), path)

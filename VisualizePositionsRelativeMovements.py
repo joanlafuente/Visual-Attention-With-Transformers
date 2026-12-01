@@ -18,7 +18,7 @@ from Models import define_network
 # from Utils.RewardFunctions import compute_rewards_A2C, compute_rewards_gaussian, compute_rewards_images
 from Utils import check_config, load_dataset, load_config
 
-MODEL_WEIGHTS_PATH = "/data/users/jlafuente"
+MODEL_WEIGHTS_PATH = os.environ.get("MODEL_WEIGHTS_PATH", ".")  # root dir containing ModelsWeights/
 LAST_EPOCH_AVAILABLE = True
 NUM_SAMPLES = 30
 SHOW_MARGIN = False

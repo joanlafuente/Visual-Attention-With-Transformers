@@ -12,10 +12,10 @@ import yaml
 
 from Models import define_network
 from Utils import check_config, load_dataset, load_config
-from Utils.Dataloders import ResizedMNIST, NoiseMNIST, SurfaceMNIST_V2
+from Utils.Dataloaders import ResizedMNIST, NoiseMNIST, SurfaceMNIST_V2
 
 GET_USEFUL_INSTANCES = True
-MODEL_WEIGHTS_PATH = "/data/users/jlafuente"
+MODEL_WEIGHTS_PATH = os.environ.get("MODEL_WEIGHTS_PATH", ".")  # root dir containing ModelsWeights/
 LAST_WEIGHTS_AVAILABLE = True
 ROOT = os.path.dirname(os.path.abspath(__file__))
 print("Root path: ", ROOT)

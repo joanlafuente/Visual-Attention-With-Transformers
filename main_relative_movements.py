@@ -11,7 +11,7 @@ from Utils.LossFunctions import PPO_loss_v3, A2C_loss_v2, distillation_loss, A2C
 from Utils.RewardFunctions import compute_rewards_gaussian_v2, compute_rewards_images, compute_advantages_A2C, compute_rewards_puzzle
 
 # Path to save the model weights
-MODEL_WEIGHTS_PATH = "/data/users/jlafuente"
+MODEL_WEIGHTS_PATH = os.environ.get("MODEL_WEIGHTS_PATH", ".")  # root dir containing ModelsWeights/
 ROOT = os.path.dirname(os.path.abspath(__file__))
 print("Root path: ", ROOT)
 
